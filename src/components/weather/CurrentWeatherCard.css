@@ -1,0 +1,133 @@
+.hero-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 190px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-a) 0%, var(--accent-b) 100%);
+  padding: var(--space-4) var(--space-5);
+  overflow: hidden;
+}
+
+.hero-favorite {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 6px;
+  border-radius: 50%;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-favorite:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.hero-favorite[aria-pressed="true"] {
+  color: #ffd76a;
+}
+
+.hero-left {
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+
+.hero-city {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.hero-date {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-sun {
+  position: relative;
+  margin-left: auto;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.hero-sun-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 102, 0.55) 0%, rgba(255, 214, 102, 0) 70%);
+  filter: blur(4px);
+}
+
+.hero-sun-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe89b, #ffc93c 60%, #ffb300 100%);
+  box-shadow: 0 0 30px rgba(255, 201, 60, 0.6);
+}
+
+.hero-temp {
+  z-index: 1;
+  margin-left: var(--space-4);
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: flex-start;
+}
+
+.hero-degree {
+  font-size: 34px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.hero-star-decor {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-status {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-error {
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: 0 var(--space-4);
+}
+
+@media (max-width: 700px) {
+  .hero-card {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .hero-temp {
+    margin-left: 0;
+  }
+}
