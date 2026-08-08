@@ -22,6 +22,7 @@ export default function App() {
   const [searchError, setSearchError] = useState(null);
 
   const {
+    place,
     forecast,
     loading,
     locating,
@@ -39,7 +40,7 @@ export default function App() {
     setSearchError(null);
     try {
       const loc = await geocodeCity(query);
-      await loadCity(loc.lat, loc.lon, loc.name, loc.country, false);
+      await loadCity(loc.lat, loc.lon, { city: loc.name, state: loc.state, country: loc.country }, false);
     } catch (e) {
       setSearchError(e.message || "City not found");
     } finally {
@@ -48,11 +49,11 @@ export default function App() {
   }
 
   function handleSelectCapital(capital) {
-    loadCity(capital.lat, capital.lon, capital.name, capital.country, false);
+    loadCity(capital.lat, capital.lon, { city: capital.name, country: capital.country }, false);
   }
 
   function handleSelectIndianCapital(capital) {
-    loadCity(capital.lat, capital.lon, capital.city, `${capital.state}, India`, false);
+    loadCity(capital.lat, capital.lon, { city: capital.city, state: capital.state, country: "India" }, false);
   }
 
   const daily = forecast
@@ -93,6 +94,7 @@ export default function App() {
 
         <div className="main-scroll">
           <CurrentWeatherCard
+            place={place}
             time={forecast ? forecast.current.time : null}
             temp={forecast ? convertTemp(forecast.current.tempC, unit) : null}
             unit={unit}

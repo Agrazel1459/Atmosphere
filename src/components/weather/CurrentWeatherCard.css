@@ -13,6 +13,14 @@
   z-index: 1;
 }
 
+.hero-location {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
 .hero-time {
   font-size: 28px;
   font-weight: 800;

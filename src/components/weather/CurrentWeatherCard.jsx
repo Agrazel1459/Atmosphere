@@ -10,7 +10,19 @@ function formatClock(date) {
   return `${h12}:${String(m).padStart(2, "0")} ${period}`;
 }
 
-export default function CurrentWeatherCard({ time, temp, unit, loading, locating, error }) {
+// Builds a "Area, City, State, Country" breadcrumb, skipping any part
+// that's missing (search results, for example, rarely have an area) and
+// collapsing an area/city or state/country that happen to be identical.
+function buildLocationLabel({ area, city, state, country }) {
+  const parts = [];
+  if (area && area !== city) parts.push(area);
+  if (city) parts.push(city);
+  if (state && state !== city) parts.push(state);
+  if (country) parts.push(country);
+  return parts.join(", ");
+}
+
+export default function CurrentWeatherCard({ place, time, temp, unit, loading, locating, error }) {
   const [clock, setClock] = useState(time || null);
 
   // Re-sync the clock whenever a fresh fetch comes in, then tick it forward
@@ -50,9 +62,12 @@ export default function CurrentWeatherCard({ time, temp, unit, loading, locating
     );
   }
 
+  const locationLabel = place ? buildLocationLabel(place) : "";
+
   return (
     <div className="hero-card">
       <div className="hero-left">
+        {locationLabel && <div className="hero-location">{locationLabel}</div>}
         <div className="hero-time">{clock ? formatClock(clock) : "—"}</div>
       </div>
 

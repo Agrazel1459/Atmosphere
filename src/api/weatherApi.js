@@ -15,7 +15,7 @@ async function withRetry(fn, attempts = 2) {
 }
 
 /**
- * Forward geocoding: city name -> { name, country, lat, lon }
+ * Forward geocoding: city name -> { name, state, country, lat, lon }
  */
 export async function geocodeCity(query) {
   return withRetry(async () => {
@@ -28,7 +28,13 @@ export async function geocodeCity(query) {
         throw new Error("City not found");
       }
       const r = data.results[0];
-      return { name: r.name, country: r.country || "", lat: r.latitude, lon: r.longitude };
+      return {
+        name: r.name,
+        state: r.admin1 || "",
+        country: r.country || "",
+        lat: r.latitude,
+        lon: r.longitude,
+      };
     } catch (e) {
       if (e.message === "City not found") throw e;
       throw new Error("Could not reach the geocoding service. Check your connection and try again.");
@@ -37,7 +43,8 @@ export async function geocodeCity(query) {
 }
 
 /**
- * Reverse geocoding: coords -> { name, country } (used for browser geolocation)
+ * Reverse geocoding: coords -> { area, city, state, country }
+ * `area` is the finer-grained locality/neighborhood, when available.
  */
 export async function reverseGeocode(lat, lon) {
   try {
@@ -45,12 +52,17 @@ export async function reverseGeocode(lat, lon) {
       "https://api.bigdatacloud.net/data/reverse-geocode-client",
       { params: { latitude: lat, longitude: lon, localityLanguage: "en" } }
     );
+    const city = data.city || data.locality || data.principalSubdivision || "Your location";
+    const area =
+      data.locality && data.locality !== city ? data.locality : data.localityInfo?.administrative?.[data.localityInfo.administrative.length - 1]?.name || "";
     return {
-      name: data.city || data.locality || data.principalSubdivision || "Your location",
+      area: area && area !== city ? area : "",
+      city,
+      state: data.principalSubdivision || "",
       country: data.countryName || "",
     };
   } catch {
-    return { name: "Your location", country: "" };
+    return { area: "", city: "Your location", state: "", country: "" };
   }
 }
 
