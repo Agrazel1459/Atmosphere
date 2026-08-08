@@ -1,0 +1,33 @@
+// The 28 Indian state capitals (state capitals only — union territories excluded).
+// Punjab and Haryana share Chandigarh as their capital, so both are listed
+// with the same coordinates but distinct state labels.
+export const INDIAN_STATE_CAPITALS = [
+  { state: "Andhra Pradesh", city: "Amaravati", lat: 16.5062, lon: 80.648 },
+  { state: "Arunachal Pradesh", city: "Itanagar", lat: 27.0844, lon: 93.6053 },
+  { state: "Assam", city: "Dispur", lat: 26.1433, lon: 91.7898 },
+  { state: "Bihar", city: "Patna", lat: 25.5941, lon: 85.1376 },
+  { state: "Chhattisgarh", city: "Raipur", lat: 21.2514, lon: 81.6296 },
+  { state: "Goa", city: "Panaji", lat: 15.4909, lon: 73.8278 },
+  { state: "Gujarat", city: "Gandhinagar", lat: 23.2156, lon: 72.6369 },
+  { state: "Haryana", city: "Chandigarh", lat: 30.7333, lon: 76.7794 },
+  { state: "Himachal Pradesh", city: "Shimla", lat: 31.1048, lon: 77.1734 },
+  { state: "Jharkhand", city: "Ranchi", lat: 23.3441, lon: 85.3096 },
+  { state: "Karnataka", city: "Bengaluru", lat: 12.9716, lon: 77.5946 },
+  { state: "Kerala", city: "Thiruvananthapuram", lat: 8.5241, lon: 76.9366 },
+  { state: "Madhya Pradesh", city: "Bhopal", lat: 23.2599, lon: 77.4126 },
+  { state: "Maharashtra", city: "Mumbai", lat: 19.076, lon: 72.8777 },
+  { state: "Manipur", city: "Imphal", lat: 24.817, lon: 93.9368 },
+  { state: "Meghalaya", city: "Shillong", lat: 25.5788, lon: 91.8933 },
+  { state: "Mizoram", city: "Aizawl", lat: 23.7271, lon: 92.7176 },
+  { state: "Nagaland", city: "Kohima", lat: 25.6751, lon: 94.1086 },
+  { state: "Odisha", city: "Bhubaneswar", lat: 20.2961, lon: 85.8245 },
+  { state: "Punjab", city: "Chandigarh", lat: 30.7333, lon: 76.7794 },
+  { state: "Rajasthan", city: "Jaipur", lat: 26.9124, lon: 75.7873 },
+  { state: "Sikkim", city: "Gangtok", lat: 27.3389, lon: 88.6065 },
+  { state: "Tamil Nadu", city: "Chennai", lat: 13.0827, lon: 80.2707 },
+  { state: "Telangana", city: "Hyderabad", lat: 17.385, lon: 78.4867 },
+  { state: "Tripura", city: "Agartala", lat: 23.8315, lon: 91.2868 },
+  { state: "Uttar Pradesh", city: "Lucknow", lat: 26.8467, lon: 80.9462 },
+  { state: "Uttarakhand", city: "Dehradun", lat: 30.3165, lon: 78.0322 },
+  { state: "West Bengal", city: "Kolkata", lat: 22.5726, lon: 88.3639 },
+];

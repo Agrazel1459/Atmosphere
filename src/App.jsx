@@ -5,34 +5,34 @@ import CurrentWeatherCard from "./components/weather/CurrentWeatherCard";
 import StatsRow from "./components/weather/StatsRow";
 import DailyForecast from "./components/weather/DailyForecast";
 import GlobalCapitals from "./components/weather/GlobalCapitals";
+import IndianCapitals from "./components/weather/IndianCapitals";
 import HourlyForecast from "./components/weather/HourlyForecast";
 import { useForecast } from "./hooks/useForecast";
 import { useCapitals } from "./hooks/useCapitals";
+import { useIndianCapitals } from "./hooks/useIndianCapitals";
 import { geocodeCity } from "./api/weatherApi";
 import { wmoIcon } from "./constants/weatherCodes";
-import { convertTemp, formatFullDate } from "./utils/format";
+import { convertTemp } from "./utils/format";
 import "./App.css";
 
 export default function App() {
   const [activeNav, setActiveNav] = useState("dashboard");
   const [unit, setUnit] = useState("C");
-  const [favorite, setFavorite] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState(null);
 
   const {
-    city,
     forecast,
     loading,
     locating,
     error,
-    isLocal,
     selectedDayIdx,
     setSelectedDayIdx,
     loadCity,
   } = useForecast();
 
   const capitals = useCapitals();
+  const indianCapitals = useIndianCapitals();
 
   async function handleSearch(query) {
     setSearchLoading(true);
@@ -40,7 +40,6 @@ export default function App() {
     try {
       const loc = await geocodeCity(query);
       await loadCity(loc.lat, loc.lon, loc.name, loc.country, false);
-      setFavorite(false);
     } catch (e) {
       setSearchError(e.message || "City not found");
     } finally {
@@ -50,7 +49,10 @@ export default function App() {
 
   function handleSelectCapital(capital) {
     loadCity(capital.lat, capital.lon, capital.name, capital.country, false);
-    setFavorite(false);
+  }
+
+  function handleSelectIndianCapital(capital) {
+    loadCity(capital.lat, capital.lon, capital.city, `${capital.state}, India`, false);
   }
 
   const daily = forecast
@@ -91,14 +93,9 @@ export default function App() {
 
         <div className="main-scroll">
           <CurrentWeatherCard
-            city={city.name}
-            country={city.country}
-            date={forecast ? formatFullDate(forecast.current.time) : ""}
+            time={forecast ? forecast.current.time : null}
             temp={forecast ? convertTemp(forecast.current.tempC, unit) : null}
             unit={unit}
-            favorite={favorite}
-            onToggleFavorite={() => setFavorite((f) => !f)}
-            isLocal={isLocal}
             loading={loading}
             locating={locating}
             error={error}
@@ -120,6 +117,8 @@ export default function App() {
           />
 
           <GlobalCapitals capitals={capitals} onSelectCapital={handleSelectCapital} />
+
+          <IndianCapitals capitals={indianCapitals} onSelectCapital={handleSelectIndianCapital} />
         </div>
       </div>
 

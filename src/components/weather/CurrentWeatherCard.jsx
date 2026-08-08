@@ -1,19 +1,29 @@
-import { Star, Loader2, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 import "./CurrentWeatherCard.css";
 
-export default function CurrentWeatherCard({
-  city,
-  country,
-  date,
-  temp,
-  unit,
-  favorite,
-  onToggleFavorite,
-  isLocal,
-  loading,
-  locating,
-  error,
-}) {
+function formatClock(date) {
+  const h = date.getHours();
+  const m = date.getMinutes();
+  const period = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+}
+
+export default function CurrentWeatherCard({ time, temp, unit, loading, locating, error }) {
+  const [clock, setClock] = useState(time || null);
+
+  // Re-sync the clock whenever a fresh fetch comes in, then tick it forward
+  // once a second so the hero card shows a live local time.
+  useEffect(() => {
+    if (!time) return;
+    setClock(time);
+    const interval = setInterval(() => {
+      setClock((prev) => (prev ? new Date(prev.getTime() + 1000) : prev));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [time]);
+
   if (locating) {
     return (
       <div className="hero-card hero-status">
@@ -42,26 +52,8 @@ export default function CurrentWeatherCard({
 
   return (
     <div className="hero-card">
-      <button
-        className="hero-favorite"
-        onClick={onToggleFavorite}
-        aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
-        aria-pressed={favorite}
-      >
-        <Star size={18} fill={favorite ? "currentColor" : "none"} />
-      </button>
-
       <div className="hero-left">
-        {isLocal && (
-          <div className="hero-badge">
-            <MapPin size={11} /> Your location
-          </div>
-        )}
-        <div className="hero-city">
-          {city}
-          {country ? `, ${country}` : ""}
-        </div>
-        <div className="hero-date">{date}</div>
+        <div className="hero-time">{clock ? formatClock(clock) : "—"}</div>
       </div>
 
       <div className="hero-sun" aria-hidden="true">
@@ -73,8 +65,6 @@ export default function CurrentWeatherCard({
         {temp}
         <span className="hero-degree">°{unit}</span>
       </div>
-
-      <Star size={14} className="hero-star-decor" aria-hidden="true" />
     </div>
   );
 }

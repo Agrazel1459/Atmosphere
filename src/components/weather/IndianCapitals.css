@@ -1,0 +1,85 @@
+.indian-capitals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+
+.indian-capital-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  text-align: left;
+  transition: background-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.indian-capital-card:hover {
+  background: var(--surface-hover);
+}
+
+.indian-capital-card-loading {
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  min-height: 64px;
+}
+
+.indian-capital-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.indian-capital-city {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indian-capital-icon {
+  color: #ffd76a;
+  flex-shrink: 0;
+}
+
+.indian-capital-state {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indian-capital-bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.indian-capital-temp {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.indian-capital-condition {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 700px) {
+  .indian-capitals-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}
